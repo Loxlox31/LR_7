@@ -15,7 +15,16 @@ public bool DeleteTask(int id)
     return false;
 }
     public bool ChangeStatus(int id)
+{
+    for (int i = 0; i < tasks.Count; i++)
     {
-        return false;
+        if (tasks[i].Id == id)
+        {
+            tasks[i].IsCompleted = !tasks[i].IsCompleted;
+            return true;
+        }
     }
+
+    return false;
+}
 }
