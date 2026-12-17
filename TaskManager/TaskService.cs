@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace TaskManager;
 
-public class TaskService
+public partial class TaskService
 {
     private List<TaskItem> tasks = new List<TaskItem>();
 
