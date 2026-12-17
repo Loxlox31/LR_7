@@ -23,4 +23,8 @@ public partial class TaskService
 
         return true;
     }
+	public List<TaskItem> GetTasks()
+	{
+    		return tasks;
+	}
 }
