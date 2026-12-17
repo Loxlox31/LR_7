@@ -6,14 +6,21 @@ public class TaskService
 {
     private List<TaskItem> tasks = new List<TaskItem>();
 
-    public void AddTask(string name)
-{
-    TaskItem task = new TaskItem();
+    public bool AddTask(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return false;
+        }
 
-    task.Id = tasks.Count + 1;
-    task.Name = name;
-    task.IsCompleted = false;
+        TaskItem task = new TaskItem();
 
-    tasks.Add(task);
-}
+        task.Id = tasks.Count + 1;
+        task.Name = name;
+        task.IsCompleted = false;
+
+        tasks.Add(task);
+
+        return true;
+    }
 }
